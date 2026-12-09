@@ -48,6 +48,7 @@ public class HtmlReadGUI implements ActionListener, KeyListener{
     private void showEventDemo() {
         JPanel topPanel = new JPanel(new GridLayout(2, 1));
 
+
         JPanel inputPanel = new JPanel();
         JLabel inputLabel = new JLabel("Input Link: ");
         show = new JTextField(50);
