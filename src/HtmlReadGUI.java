@@ -148,6 +148,7 @@ private void pullLinks(String website, String filter){
             textArea.append(ex + "\n");;
         }
 }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         String command = e.getActionCommand();
