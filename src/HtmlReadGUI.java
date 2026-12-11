@@ -60,6 +60,7 @@ public class HtmlReadGUI implements ActionListener, KeyListener{
         enterButton = new JButton("Enter");
         deleteButton = new JButton("Delete Text Area");
         refineButton = new JButton("Refine");
+        filterField = new JTextField(15);
 
         enterButton.setActionCommand("Enter");
         deleteButton.setActionCommand("Delete Text Area");
@@ -71,7 +72,7 @@ public class HtmlReadGUI implements ActionListener, KeyListener{
 
         buttonPanel.add(enterButton);
         buttonPanel.add(deleteButton);
-        //buttonPanel.add(filter);
+        buttonPanel.add(filterField);
         buttonPanel.add(refineButton);
 
         topPanel.add(inputPanel);
@@ -134,7 +135,7 @@ private void pullLinks(String website, String filter){
                     }
 
                     if (link.startsWith("http") && link.toLowerCase().contains(filter)) {//only prints real web links
-                        System.out.println(link);//prints the link to the console
+                        textArea.append(link + "\n");//prints the link to the console
                         count++;
                     }
 
@@ -144,7 +145,7 @@ private void pullLinks(String website, String filter){
             }
             reader.close();//closes connection to website
         } catch (Exception ex){
-            textArea.append(ex + "\n");
+            textArea.append(ex + "\n");;
         }
 }
     @Override
