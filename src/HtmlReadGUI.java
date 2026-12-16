@@ -143,7 +143,7 @@ private void pullLinks(String website, String filter){
                     }
 
                     if (link.startsWith("http") && link.toLowerCase().contains(filter)) {//only prints real web links
-                        textArea.append(link + "\n");//prints the link to the console
+                        textArea.append(link + "\n");//prints the link to the text area
                         count++;
                     }
 
