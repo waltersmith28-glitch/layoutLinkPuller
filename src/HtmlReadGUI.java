@@ -160,7 +160,16 @@ private void pullLinks(String website, String filter){
             filterField.setText("");
             textArea.setText("");
         } else if (command.equals("Refine")) {
-            pullLinks(show.getText().trim(),filterField.getText().trim().toLowerCase());
+            String filter = filterField.getText().trim().toLowerCase();
+            Scanner scan = new Scanner(textArea.getText());
+            StringBuilder result = new StringBuilder();
+            while(scan.hasNextLine()){
+                String link = scan.nextLine();
+                if (link.toLowerCase().contains(filter)){
+                    result.append(link).append("\n");
+                }
+            } scan.close();
+            textArea.setText(result.toString());
         }
     }
 
